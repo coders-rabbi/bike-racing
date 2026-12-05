@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>বাইক রেসিং 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="flash"></div>
+
+<div id="hud" class="hidden">
+  <div class="panel">
+    <div class="label">লেভেল</div>
+    <div class="value" id="hudLevel">১</div>
+  </div>
+  <div class="panel grow">
+    <div class="label"><span id="hudDist">০.০০</span> / <span id="hudGoal">২</span> কিমি</div>
+    <div class="bar"><div id="hudBar"></div></div>
+  </div>
+  <div class="panel">
+    <div class="value" id="hudSpeed">০</div>
+    <div class="label">কিমি/ঘণ্টা</div>
+  </div>
+  <button class="round" id="btnSound" aria-label="সাউন্ড">🔊</button>
+  <button class="round" id="btnPause" aria-label="বিরতি">⏸</button>
+</div>
+
+<div id="toast"></div>
+
+<div id="touch" class="hidden">
+  <div class="group">
+    <button data-key="left" aria-label="বামে">◀</button>
+    <button data-key="right" aria-label="ডানে">▶</button>
+  </div>
+  <div class="group">
+    <button data-key="brake" aria-label="ব্রেক">ব্রেক</button>
+    <button data-key="gas" aria-label="গতি">গতি</button>
+  </div>
+</div>
+
+<section class="screen" id="screenStart">
+  <h1>বাইক রেসিং <span>3D</span></h1>
+  <p>গাড়ি এড়িয়ে ফিনিশ লাইনে পৌঁছাও!</p>
+  <button class="btn" id="btnStart">খেলা শুরু</button>
+  <p class="small">← → লেন বদল &nbsp;|&nbsp; ↑ গতি &nbsp;|&nbsp; ↓ ব্রেক &nbsp;|&nbsp; P বিরতি</p>
+</section>
+
+<section class="screen hidden" id="screenPause">
+  <h2>বিরতি</h2>
+  <button class="btn" id="btnResume">চালিয়ে যাও</button>
+</section>
+
+<section class="screen hidden" id="screenLevel">
+  <h2 id="levelTitle"></h2>
+  <p id="levelNext"></p>
+  <button class="btn" id="btnNext">পরের লেভেল ▶</button>
+</section>
+
+<section class="screen hidden" id="screenCrash">
+  <h2 class="danger">ক্র্যাশ!</h2>
+  <p id="crashInfo"></p>
+  <button class="btn life" id="btnLife">
+    <span>লাইফ</span>
+    <svg viewBox="0 0 32 24" width="36" height="27" aria-label="বিজ্ঞাপন">
+      <rect x="1.5" y="1.5" width="29" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M12 7 L22 12 L12 17 Z" fill="currentColor"/>
+    </svg>
+  </button>
+  <button class="btn secondary" id="btnAgain">Play Again</button>
+</section>
+
+<section class="screen ad hidden" id="screenAd">
+  <div class="adbox">
+    <div class="adtag">AD</div>
+    <h2>এখানে বিজ্ঞাপন দেখানো হবে</h2>
+    <p id="adTimer"></p>
+    <div class="bar"><div id="adBar"></div></div>
+    <button class="btn hidden" id="btnAdDone">লাইফ নাও ❤</button>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="ads.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

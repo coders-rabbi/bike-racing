@@ -1,0 +1,42 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1020; }
+body { font-family: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", system-ui, sans-serif; color: #fff; user-select: none; touch-action: none; }
+#game { display: block; width: 100%; height: 100%; }
+.hidden { display: none !important; }
+
+#flash { position: fixed; inset: 0; background: #ff2d2d; opacity: 0; pointer-events: none; }
+
+#hud { position: fixed; top: 10px; left: 10px; right: 10px; display: flex; gap: 8px; align-items: stretch; }
+.panel { background: rgba(8, 12, 28, .62); border-radius: 12px; padding: 6px 14px; text-align: center; min-width: 70px; }
+.panel.grow { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.label { font-size: 13px; opacity: .85; }
+.value { font-size: 24px; font-weight: 700; }
+.bar { height: 10px; background: rgba(255,255,255,.2); border-radius: 6px; overflow: hidden; }
+.bar > div { height: 100%; width: 0; background: linear-gradient(90deg, #22d3ee, #a3e635); }
+.round { width: 46px; border: 0; border-radius: 12px; background: rgba(8, 12, 28, .62); color: #fff; font-size: 20px; cursor: pointer; }
+
+#toast { position: fixed; top: 24%; left: 0; right: 0; text-align: center; font-size: 34px; font-weight: 800; text-shadow: 0 3px 12px #000; opacity: 0; transition: opacity .3s; pointer-events: none; }
+#toast.show { opacity: 1; }
+
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; text-align: center; background: rgba(6, 9, 22, .68); overflow: auto; }
+h1 { font-size: clamp(38px, 9vw, 72px); text-shadow: 0 6px 0 #b91c1c; }
+h1 span { color: #facc15; }
+h2 { font-size: clamp(28px, 6vw, 46px); }
+.danger { color: #f87171; }
+.small { font-size: 14px; opacity: .8; }
+.btn { font: inherit; font-size: 22px; font-weight: 700; color: #fff; border: 0; border-radius: 999px; padding: 13px 38px; min-width: 230px; cursor: pointer; background: linear-gradient(180deg, #fb923c, #dc2626); box-shadow: 0 6px 0 #7f1d1d; }
+.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #7f1d1d; }
+.btn.life { display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(180deg, #4ade80, #15803d); box-shadow: 0 6px 0 #14532d; }
+.btn.secondary { background: linear-gradient(180deg, #64748b, #334155); box-shadow: 0 6px 0 #0f172a; }
+
+.ad { background: #05070f; z-index: 5; }
+.adbox { position: relative; width: min(440px, 100%); background: #fff; color: #111827; border-radius: 18px; padding: 46px 24px 28px; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.adbox h2 { font-size: 24px; }
+.adbox .bar { width: 100%; background: #e5e7eb; }
+.adtag { position: absolute; top: 12px; left: 14px; background: #facc15; border-radius: 6px; padding: 2px 9px; font-weight: 800; font-size: 13px; }
+
+#touch { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; pointer-events: none; }
+#touch .group { display: flex; gap: 10px; pointer-events: auto; }
+#touch button { font: inherit; width: 70px; height: 70px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: rgba(8, 12, 28, .45); color: #fff; font-size: 20px; font-weight: 700; touch-action: none; }
+@media (hover: hover) and (pointer: fine) { #touch { display: none !important; } }
+@media (max-width: 520px) { .panel { min-width: 54px; padding: 5px 8px; } .value { font-size: 19px; } .round { width: 36px; } #touch button { width: 62px; height: 62px; font-size: 17px; } #touch .group { gap: 6px; } }
